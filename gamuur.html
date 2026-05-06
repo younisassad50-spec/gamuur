@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamuur – Household products, Tangs, Ice factory, Hargeisa, Somaliland</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #1a3c5e;
+    --accent: #e8a020;
+    --accent2: #2e9e6b;
+    --dark: #0d1f30;
+    --light: #f5f7fa;
+    --white: #ffffff;
+    --text: #3a4a5a;
+    --border: #dde4ec;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text); background: var(--white); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--dark);
+    color: #aac;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .topbar-inner span, .topbar-inner a { display: flex; align-items: center; gap: 6px; color: #aabbc8; }
+  .topbar-inner a:hover { color: var(--accent); }
+  .topbar-inner i { color: var(--accent); }
+  .topbar-spacer { flex: 1; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    background: var(--white);
+    box-shadow: 0 2px 18px rgba(0,0,0,0.08);
+    position: sticky; top: 0; z-index: 1000;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 0;
+  }
+  .nav-logo { padding: 12px 0; margin-right: auto; }
+  .nav-logo img { height: 60px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-links > li { list-style: none; position: relative; }
+  .nav-links > li > a {
+    display: block; padding: 22px 14px;
+    font-weight: 600; font-size: 14px; color: var(--primary);
+    transition: color .2s;
+    white-space: nowrap;
+  }
+  .nav-links > li > a:hover { color: var(--accent); }
+  .nav-links > li.has-drop:hover > .dropdown { display: block; }
+  .dropdown {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--white); min-width: 200px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    border-top: 3px solid var(--accent);
+    z-index: 200;
+  }
+  .dropdown li { list-style: none; position: relative; }
+  .dropdown li a {
+    display: block; padding: 11px 20px;
+    font-size: 13.5px; color: var(--text);
+    border-bottom: 1px solid #f0f0f0;
+    transition: background .15s, color .15s;
+  }
+  .dropdown li a:hover { background: var(--light); color: var(--accent); }
+  .dropdown li:hover > .subdrop { display: block; }
+  .subdrop {
+    display: none; position: absolute; top: 0; left: 100%;
+    background: var(--white); min-width: 200px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    border-top: 3px solid var(--accent2);
+  }
+  .nav-cta {
+    margin-left: 16px;
+    background: var(--accent); color: var(--white) !important;
+    padding: 10px 22px !important; border-radius: 4px;
+    font-weight: 700 !important; transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--primary) !important; }
+  .nav-hamburger { display: none; font-size: 22px; cursor: pointer; padding: 8px; color: var(--primary); }
+
+  /* Mobile Nav */
+  .mobile-nav {
+    display: none; position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%; background: var(--dark);
+    z-index: 2000; overflow-y: auto; padding: 24px;
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav-close {
+    font-size: 28px; color: var(--white); cursor: pointer;
+    float: right; margin-bottom: 24px;
+  }
+  .mobile-nav ul { list-style: none; clear: both; }
+  .mobile-nav ul li a {
+    display: block; padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); font-size: 16px; font-weight: 500;
+  }
+  .mobile-nav ul li a:hover { color: var(--accent); }
+
+  /* ── HERO SLIDER ── */
+  .hero { position: relative; overflow: hidden; height: 580px; }
+  .hero-slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center;
+    opacity: 0; transition: opacity 1s ease;
+    background-size: cover; background-position: center;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(13,31,48,0.82) 40%, rgba(13,31,48,0.25));
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: auto; padding: 0 24px;
+    color: var(--white);
+  }
+  .hero-tag {
+    display: inline-block; background: var(--accent);
+    color: var(--white); font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 2px; margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.2; margin-bottom: 16px;
+    max-width: 600px;
+  }
+  .hero-desc {
+    font-size: 16px; opacity: .88; max-width: 520px;
+    line-height: 1.7; margin-bottom: 28px;
+  }
+  .btn-primary {
+    display: inline-block; background: var(--accent);
+    color: var(--white); padding: 13px 32px;
+    border-radius: 4px; font-weight: 700; font-size: 15px;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--primary); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block; border: 2px solid var(--white);
+    color: var(--white); padding: 12px 30px;
+    border-radius: 4px; font-weight: 700; font-size: 15px;
+    margin-left: 12px; transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--white); color: var(--primary); }
+  .hero-dots {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 10;
+  }
+  .hero-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,.45); cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .hero-dot.active { background: var(--accent); transform: scale(1.3); }
+  .hero-arrows {
+    position: absolute; bottom: 50%; transform: translateY(50%);
+    width: 100%; display: flex; justify-content: space-between;
+    padding: 0 16px; z-index: 10; pointer-events: none;
+  }
+  .hero-arrow {
+    pointer-events: all; width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 18px; backdrop-filter: blur(4px);
+    transition: background .2s;
+  }
+  .hero-arrow:hover { background: var(--accent); }
+
+  /* ── FEATURES BAR ── */
+  .features-bar {
+    background: var(--primary); color: var(--white);
+  }
+  .features-inner {
+    max-width: 1200px; margin: auto; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+  }
+  .feat-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 22px 20px; border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .feat-item:last-child { border-right: none; }
+  .feat-icon { font-size: 28px; color: var(--accent); flex-shrink: 0; }
+  .feat-text strong { display: block; font-size: 14px; font-weight: 700; }
+  .feat-text span { font-size: 12px; opacity: .7; }
+
+  /* ── SECTION WRAPPERS ── */
+  .section { padding: 80px 0; }
+  .section-inner { max-width: 1200px; margin: auto; padding: 0 24px; }
+  .section-label {
+    text-transform: uppercase; letter-spacing: 3px; font-size: 12px;
+    color: var(--accent); font-weight: 700; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 40px);
+    color: var(--primary); line-height: 1.25; margin-bottom: 18px;
+  }
+  .section-desc { font-size: 15px; line-height: 1.75; color: #5a6a7a; max-width: 600px; }
+  .section-divider {
+    width: 52px; height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px; margin: 16px 0 28px;
+  }
+
+  /* ── WELCOME / ABOUT SECTION ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .about-img { position: relative; border-radius: 8px; overflow: hidden; }
+  .about-img img { width: 100%; height: 400px; object-fit: cover; display: block; }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--accent); color: var(--white);
+    padding: 24px; border-radius: 4px; text-align: center;
+    font-family: var(--font-display);
+  }
+  .about-badge strong { display: block; font-size: 42px; line-height: 1; }
+  .about-badge span { font-size: 13px; }
+
+  /* ── STATS ── */
+  .stats-bg { background: var(--light); }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 0;
+    background: var(--primary); border-radius: 8px; overflow: hidden;
+  }
+  .stat-item {
+    padding: 36px 24px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1); color: var(--white);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display); font-size: 48px;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-num sup { font-size: 22px; }
+  .stat-label { font-size: 13px; opacity: .8; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── WHY CHOOSE US ICONS ── */
+  .icons-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+    gap: 28px; margin: 48px 0 0;
+  }
+  .icon-card {
+    text-align: center; padding: 32px 20px;
+    border: 1px solid var(--border); border-radius: 8px;
+    transition: box-shadow .2s, transform .2s, border-color .2s;
+  }
+  .icon-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.1); transform: translateY(-4px); border-color: var(--accent); }
+  .icon-card img { width: 62px; height: 62px; object-fit: contain; margin: 0 auto 14px; }
+  .icon-card p { font-size: 13.5px; font-weight: 600; color: var(--primary); }
+
+  /* ── PRODUCT TABS ── */
+  .product-tabs { display: flex; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 9px 24px; border-radius: 4px; border: 2px solid var(--border);
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s;
+    background: var(--white); color: var(--text);
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── PRODUCT CAROUSEL ── */
+  .prod-carousel { position: relative; overflow: hidden; }
+  .prod-track {
+    display: flex; gap: 24px;
+    transition: transform .5s ease;
+  }
+  .prod-card {
+    min-width: calc(33.333% - 16px);
+    background: var(--white); border-radius: 8px;
+    border: 1px solid var(--border); overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+    flex-shrink: 0;
+  }
+  .prod-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.1); transform: translateY(-4px); }
+  .prod-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .prod-info { padding: 18px; }
+  .prod-num { font-size: 36px; font-family: var(--font-display); color: var(--border); line-height: 1; }
+  .prod-info h4 { font-size: 17px; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+  .prod-info p { font-size: 13.5px; color: #7a8a9a; line-height: 1.5; }
+  .prod-arrows { display: flex; gap: 10px; margin-top: 24px; }
+  .prod-arrow {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 2px solid var(--border); background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; color: var(--primary);
+    transition: all .2s;
+  }
+  .prod-arrow:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+  /* ── SERVICES SECTION ── */
+  .services-bg { background: var(--dark); }
+  .services-header { text-align: center; }
+  .services-header .section-title { color: var(--white); }
+  .services-header .section-desc { color: rgba(255,255,255,.65); margin: 0 auto; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 24px; margin-top: 48px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 32px 24px;
+    transition: background .2s, border-color .2s, transform .2s;
+    cursor: pointer;
+  }
+  .service-card:hover { background: rgba(232,160,32,0.12); border-color: var(--accent); transform: translateY(-4px); }
+  .service-card h4 { color: var(--white); font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .service-card p { color: rgba(255,255,255,.6); font-size: 13.5px; line-height: 1.65; }
+  .service-icon { font-size: 36px; color: var(--accent); margin-bottom: 16px; }
+
+  /* ── CLIENTS MARQUEE ── */
+  .clients-section { padding: 60px 0; background: var(--light); overflow: hidden; }
+  .clients-title { text-align: center; margin-bottom: 36px; }
+  .marquee-wrapper { overflow: hidden; }
+  .marquee-track {
+    display: flex; gap: 48px; width: max-content;
+    animation: marquee 24s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .client-logo {
+    height: 60px; width: 130px; object-fit: contain;
+    filter: grayscale(1) opacity(.55); transition: filter .3s;
+    flex-shrink: 0;
+  }
+  .client-logo:hover { filter: grayscale(0) opacity(1); }
+
+  /* ── BLOG ── */
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 28px; margin-top: 40px; }
+  .blog-card {
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .blog-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.1); transform: translateY(-4px); }
+  .blog-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .blog-info { padding: 22px; }
+  .blog-date { font-size: 12px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .blog-info h4 { font-size: 18px; color: var(--primary); font-family: var(--font-display); margin-bottom: 10px; }
+  .blog-info p { font-size: 13.5px; color: #7a8a9a; line-height: 1.6; margin-bottom: 16px; }
+  .read-more { font-size: 13px; font-weight: 700; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+  .read-more:hover { color: var(--primary); }
+
+  /* ── CONTACT ── */
+  .contact-bg { background: var(--primary); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start;
+  }
+  .contact-info h2 { font-family: var(--font-display); color: var(--white); font-size: 34px; margin-bottom: 20px; }
+  .contact-info p { color: rgba(255,255,255,.7); line-height: 1.75; margin-bottom: 32px; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 20px; color: rgba(255,255,255,.85);
+  }
+  .contact-detail i { color: var(--accent); font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+  .contact-detail strong { display: block; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .contact-detail a { color: rgba(255,255,255,.85); font-size: 15px; }
+  .contact-detail a:hover { color: var(--accent); }
+  .map-embed { border-radius: 8px; overflow: hidden; margin-top: 24px; }
+  .map-embed iframe { width: 100%; height: 220px; border: none; filter: grayscale(20%); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,.55);
+    padding: 22px 0; font-size: 13px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-inner a { color: var(--accent); font-weight: 600; }
+  .footer-inner a:hover { color: var(--white); }
+
+  /* ── SCROLL TOP ── */
+  .scroll-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer; z-index: 999;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    opacity: 0; pointer-events: none; transition: opacity .3s, transform .2s;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { transform: translateY(-3px); background: var(--primary); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-badge { right: 10px; }
+    .prod-card { min-width: calc(50% - 12px); }
+    .hero { height: 440px; }
+  }
+  @media (max-width: 600px) {
+    .prod-card { min-width: 86%; }
+    .topbar-inner { flex-wrap: wrap; gap: 6px; }
+    .hero { height: 380px; }
+    .section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><i class="fas fa-map-marker-alt"></i> Hero Awr, Hargeisa, Somaliland</span>
+    <a href="tel:+252634467246"><i class="fas fa-phone"></i> +252 63 4467246</a>
+    <div class="topbar-spacer"></div>
+    <span><i class="fas fa-clock"></i> Sat – Thurs: 06:30 am to 05:00 pm</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <a href="#hero">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/light-ccopy-01-1.png" alt="Gamuur Logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <span style="display:none; font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#1a3c5e;">GAMUUR</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li class="has-drop">
+        <a href="#products">Furniture</a>
+        <ul class="dropdown">
+          <li><a href="#products">Home Furniture</a></li>
+          <li><a href="#products">Office Furniture</a></li>
+        </ul>
+      </li>
+      <li class="has-drop">
+        <a href="#products">Industry</a>
+        <ul class="dropdown">
+          <li class="has-drop">
+            <a href="#products">Plastic Pro ›</a>
+            <ul class="subdrop dropdown">
+              <li><a href="#products">Water Tangs</a></li>
+              <li><a href="#products">Pipes</a></li>
+              <li><a href="#products">HouseHold</a></li>
+            </ul>
+          </li>
+          <li><a href="#products">Fiber Glass Boats</a></li>
+          <li><a href="#products">ICE Factory</a></li>
+        </ul>
+      </li>
+      <li><a href="#about">Fisheries</a></li>
+      <li><a href="#blog">Blogs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta btn-primary" style="display:inline-block; margin-left:18px; padding:10px 20px; font-size:13px;">Request a Quote</a>
+    <div class="nav-hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-close" id="mobileClose"><i class="fas fa-times"></i></div>
+  <ul>
+    <li><a href="#hero" onclick="closeMobile()">Home</a></li>
+    <li><a href="#about" onclick="closeMobile()">About Us</a></li>
+    <li><a href="#products" onclick="closeMobile()">Home Furniture</a></li>
+    <li><a href="#products" onclick="closeMobile()">Office Furniture</a></li>
+    <li><a href="#products" onclick="closeMobile()">Water Tangs</a></li>
+    <li><a href="#products" onclick="closeMobile()">Pipes</a></li>
+    <li><a href="#products" onclick="closeMobile()">HouseHold</a></li>
+    <li><a href="#products" onclick="closeMobile()">Fiber Glass Boats</a></li>
+    <li><a href="#products" onclick="closeMobile()">ICE Factory</a></li>
+    <li><a href="#about" onclick="closeMobile()">Fisheries</a></li>
+    <li><a href="#blog" onclick="closeMobile()">Blogs</a></li>
+    <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="hero">
+  <div class="hero-slide active" style="background-image:url('https://www.gamuur.net/wp/wp-content/uploads/2024/05/Home-3-Section-2-Free-Measurement.jpg')">
+    <div class="hero-content">
+      <div class="hero-tag"><i class="fas fa-chair" style="margin-right:6px"></i> Office &amp; Home</div>
+      <h1 class="hero-title">WELCOME TO GAMUUR COMPANY</h1>
+      <p class="hero-desc">A wide selection of stylish, durable furniture to suit every space and need. Designed to blend seamlessly with modern homes and professional offices.</p>
+      <a href="#products" class="btn-primary">View Office</a>
+      <a href="#products" class="btn-outline">View Home</a>
+    </div>
+  </div>
+  <div class="hero-slide" style="background-image:url('https://www.gamuur.net/wp/wp-content/uploads/2024/06/Untitled-2-08.jpg')">
+    <div class="hero-content">
+      <div class="hero-tag"><i class="fas fa-home" style="margin-right:6px"></i> House Hold</div>
+      <h1 class="hero-title">Shaping Spaces, Enhancing Home Beauty</h1>
+      <p class="hero-desc">Upgrade your home with the right products that organize, optimize, and beautify every corner. From storage solutions and furniture to decorative accents.</p>
+      <a href="#products" class="btn-primary">Shop House Hold</a>
+    </div>
+  </div>
+  <div class="hero-slide" style="background-image:url('https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-1-09.jpg')">
+    <div class="hero-content">
+      <div class="hero-tag"><i class="fas fa-tint" style="margin-right:6px"></i> Pipes</div>
+      <h1 class="hero-title">High-Quality Plumbing Pipes</h1>
+      <p class="hero-desc">Engineered to meet modern plumbing standards, providing reliable, leak-resistant performance for homes, offices, and industrial systems.</p>
+      <a href="#products" class="btn-primary">View Pipes</a>
+    </div>
+  </div>
+  <div class="hero-arrows">
+    <div class="hero-arrow" id="heroPrev"><i class="fas fa-chevron-left"></i></div>
+    <div class="hero-arrow" id="heroNext"><i class="fas fa-chevron-right"></i></div>
+  </div>
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar">
+  <div class="features-inner">
+    <div class="feat-item"><i class="fas fa-medal feat-icon"></i><div class="feat-text"><strong>Top Quality</strong><span>Premium materials</span></div></div>
+    <div class="feat-item"><i class="fas fa-comments feat-icon"></i><div class="feat-text"><strong>Free Consultation</strong><span>Expert advice</span></div></div>
+    <div class="feat-item"><i class="fas fa-tools feat-icon"></i><div class="feat-text"><strong>Best Technicians</strong><span>Skilled team</span></div></div>
+    <div class="feat-item"><i class="fas fa-bolt feat-icon"></i><div class="feat-text"><strong>Quick Installation</strong><span>Fast & reliable</span></div></div>
+    <div class="feat-item"><i class="fas fa-microchip feat-icon"></i><div class="feat-text"><strong>Best Technology</strong><span>Modern equipment</span></div></div>
+    <div class="feat-item"><i class="fas fa-tag feat-icon"></i><div class="feat-text"><strong>Affordable Cost</strong><span>Best value</span></div></div>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2026/01/WhatsApp-Image-2025-12-13-at-12.53.50.jpeg" alt="Gamuur Company"
+          onerror="this.src='https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-16.jpg'">
+        <div class="about-badge">
+          <strong>10<sup>+</sup></strong>
+          <span>Years<br>Experience</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">About Gamuur</p>
+        <h2 class="section-title">Trusted Manufacturer in Somaliland</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc" style="margin-bottom:16px">Gamuur Industry is a leading manufacturing company specializing in high-quality household and industrial products. The company produces a wide range of products for homes, offices, and industrial use.</p>
+        <p class="section-desc">Located in Hero Awr, Hargeisa, Somaliland, we are proud to serve 27+ companies across the region with durable, affordable solutions.</p>
+        <div style="margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="#contact" class="btn-primary">Contact Us</a>
+          <a href="#products" class="btn-primary" style="background:var(--accent2)">Our Products</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="section stats-bg">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-num">500<sup>+</sup></div><div class="stat-label">Finished Tasks</div></div>
+      <div class="stat-item"><div class="stat-num">8<sup>+</sup></div><div class="stat-label">Regional Stores</div></div>
+      <div class="stat-item"><div class="stat-num">27<sup>K</sup></div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat-item"><div class="stat-num">10<sup>+</sup></div><div class="stat-label">Year Experience</div></div>
+      <div class="stat-item"><div class="stat-num">150<sup>+</sup></div><div class="stat-label">Employees</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="section" style="background:var(--white)">
+  <div class="section-inner">
+    <p class="section-label" style="text-align:center">Why Choose Us</p>
+    <h2 class="section-title" style="text-align:center">Trusted By 27+ Amazing Companies Somaliland</h2>
+    <div style="width:52px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin:16px auto 0;"></div>
+    <div class="icons-grid">
+      <div class="icon-card">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/05/Home-3-Section-2-Free-Measurement.jpg" alt="Top Quality">
+        <p>Top Quality</p>
+      </div>
+      <div class="icon-card">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/05/Home-3-Section-2-Huge-Experience.jpg" alt="Free Consultation">
+        <p>Free Consultation</p>
+      </div>
+      <div class="icon-card">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/05/Home-3-Section-2-Meet-Execution.jpg" alt="Best Technicians">
+        <p>Best Technicians</p>
+      </div>
+      <div class="icon-card">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/05/Home-3-Section-2-Own-Production.jpg" alt="Quick Installation">
+        <p>Quick Installation</p>
+      </div>
+      <div class="icon-card">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/05/Home-3-Section-2-Quick-Installation.jpg" alt="Best Technology">
+        <p>Best Technology</p>
+      </div>
+      <div class="icon-card">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/05/Home-3-Section-2-Result-Strategies.jpg" alt="Affordable Cost">
+        <p>Affordable Cost</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Trusted By 27+ Amazing Companies Somaliland</h2>
+      <p class="section-desc">Quality products manufactured for everyday use and industrial needs across Somaliland.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" onclick="location.href='#products'">
+        <div class="service-icon"><i class="fas fa-water"></i></div>
+        <h4>Plastic Water Tanks</h4>
+        <p>Durable, hygienic water storage solutions designed for long-term use in homes and commercial facilities.</p>
+      </div>
+      <div class="service-card" onclick="location.href='#products'">
+        <div class="service-icon"><i class="fas fa-industry"></i></div>
+        <h4>Fiberglass Tanks</h4>
+        <p>Corrosion-resistant tanks ideal for industrial, fisheries, and specialized storage applications.</p>
+      </div>
+      <div class="service-card" onclick="location.href='#products'">
+        <div class="service-icon"><i class="fas fa-couch"></i></div>
+        <h4>Household &amp; Office Furniture</h4>
+        <p>Modern, functional furniture built for comfort, durability, and everyday use.</p>
+      </div>
+      <div class="service-card" onclick="location.href='#products'">
+        <div class="service-icon"><i class="fas fa-project-diagram"></i></div>
+        <h4>Pipes &amp; Custom Plastic Products</h4>
+        <p>High-quality plastic piping and custom solutions manufactured to meet specific project requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT GALLERY SLIDER -->
+<section class="section" style="background:var(--light)">
+  <div class="section-inner">
+    <p class="section-label">Gallery</p>
+    <h2 class="section-title">Our Featured Products</h2>
+    <div class="section-divider"></div>
+    <div style="overflow:hidden; position:relative;">
+      <div id="galleryTrack" style="display:flex; gap:20px; transition:transform .5s ease;">
+        <div style="min-width:calc(33.333% - 14px); border-radius:8px; overflow:hidden; flex-shrink:0; position:relative;">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-1-09.jpg" alt="PPR" style="width:100%;height:240px;object-fit:cover;display:block;">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,31,48,.85));padding:18px 16px;">
+            <strong style="color:#fff;font-size:16px;">PPR</strong>
+          </div>
+        </div>
+        <div style="min-width:calc(33.333% - 14px); border-radius:8px; overflow:hidden; flex-shrink:0; position:relative;">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/06/Untitled-2-06.jpg" alt="Office Furniture" style="width:100%;height:240px;object-fit:cover;display:block;">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,31,48,.85));padding:18px 16px;">
+            <strong style="color:#fff;font-size:16px;">Office Furniture</strong>
+          </div>
+        </div>
+        <div style="min-width:calc(33.333% - 14px); border-radius:8px; overflow:hidden; flex-shrink:0; position:relative;">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/06/Untitled-2-08.jpg" alt="Water Tangs" style="width:100%;height:240px;object-fit:cover;display:block;">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,31,48,.85));padding:18px 16px;">
+            <strong style="color:#fff;font-size:16px;">Water Tangs</strong>
+          </div>
+        </div>
+        <div style="min-width:calc(33.333% - 14px); border-radius:8px; overflow:hidden; flex-shrink:0; position:relative;">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-1-09.jpg" alt="PPR" style="width:100%;height:240px;object-fit:cover;display:block;">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,31,48,.85));padding:18px 16px;">
+            <strong style="color:#fff;font-size:16px;">PPR</strong>
+          </div>
+        </div>
+        <div style="min-width:calc(33.333% - 14px); border-radius:8px; overflow:hidden; flex-shrink:0; position:relative;">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/06/Untitled-2-06.jpg" alt="Office Furniture" style="width:100%;height:240px;object-fit:cover;display:block;">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,31,48,.85));padding:18px 16px;">
+            <strong style="color:#fff;font-size:16px;">Office Furniture</strong>
+          </div>
+        </div>
+        <div style="min-width:calc(33.333% - 14px); border-radius:8px; overflow:hidden; flex-shrink:0; position:relative;">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2024/06/Untitled-2-08.jpg" alt="Water Tang" style="width:100%;height:240px;object-fit:cover;display:block;">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,31,48,.85));padding:18px 16px;">
+            <strong style="color:#fff;font-size:16px;">Water Tang</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prod-arrows" style="justify-content:center; margin-top:24px;">
+      <div class="prod-arrow" id="gallPrev"><i class="fas fa-arrow-left"></i></div>
+      <div class="prod-arrow" id="gallNext"><i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-inner">
+    <p class="section-label">Our Products</p>
+    <h2 class="section-title">Creative Design for all types</h2>
+    <div class="section-divider"></div>
+    <div class="prod-carousel">
+      <div class="prod-track" id="prodTrack">
+        <div class="prod-card">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-16.jpg" alt="Plastic Water Tanks">
+          <div class="prod-info">
+            <div class="prod-num">01</div>
+            <h4>Plastic Water Tanks</h4>
+            <p>Safe, durable water storage solutions.</p>
+          </div>
+        </div>
+        <div class="prod-card">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-14.jpg" alt="Household Furniture">
+          <div class="prod-info">
+            <div class="prod-num">02</div>
+            <h4>Household Furniture</h4>
+            <p>Practical and stylish home furnishings.</p>
+          </div>
+        </div>
+        <div class="prod-card">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-15.jpg" alt="Office Furniture">
+          <div class="prod-info">
+            <div class="prod-num">03</div>
+            <h4>Office Furniture</h4>
+            <p>Functional furniture for modern workplaces.</p>
+          </div>
+        </div>
+        <div class="prod-card">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-12.jpg" alt="Pipes">
+          <div class="prod-info">
+            <div class="prod-num">04</div>
+            <h4>Pipes</h4>
+            <p>Strong, reliable plastic piping systems.</p>
+          </div>
+        </div>
+        <div class="prod-card">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-17.jpg" alt="Ice Factory Equipment">
+          <div class="prod-info">
+            <div class="prod-num">05</div>
+            <h4>Ice Factory Equipment</h4>
+            <p>Durable components for ice production.</p>
+          </div>
+        </div>
+        <div class="prod-card">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-13.jpg" alt="Fisheries Equipment">
+          <div class="prod-info">
+            <div class="prod-num">06</div>
+            <h4>Fisheries Equipment</h4>
+            <p>Specialized products for aquaculture use.</p>
+          </div>
+        </div>
+        <div class="prod-card">
+          <img src="https://www.gamuur.net/wp/wp-content/uploads/2025/12/Untitled-2-15-15-17-11.jpg" alt="Custom Plastic Products">
+          <div class="prod-info">
+            <div class="prod-num">07</div>
+            <h4>Custom Plastic Products</h4>
+            <p>Tailor-made plastic manufacturing solutions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prod-arrows">
+      <div class="prod-arrow" id="prodPrev"><i class="fas fa-arrow-left"></i></div>
+      <div class="prod-arrow" id="prodNext"><i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section" id="blog" style="background:var(--light)">
+  <div class="section-inner">
+    <p class="section-label">Current Events</p>
+    <h2 class="section-title">Most Recent Blogs</h2>
+    <div class="section-divider"></div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="https://www.gamuur.net/wp/wp-content/uploads/2026/01/WhatsApp-Image-2025-12-13-at-12.53.50.jpeg" alt="Brief Introduction">
+        <div class="blog-info">
+          <div class="blog-date">January 6, 2026</div>
+          <h4>BRIEF INTRODUCTION</h4>
+          <p>Gamuur Industry is a leading manufacturing company specializing in high-quality household and industrial products. The company produces a wide range of...</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS MARQUEE -->
+<div class="clients-section">
+  <div class="clients-title">
+    <p class="section-label" style="justify-content:center;display:flex">Our Clients</p>
+    <h2 class="section-title" style="text-align:center">Trusted By 27+ Amazing Companies Worldwide</h2>
+  </div>
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/Untitled-1-10-09.jpg" alt="Client 1">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-15-1.png" alt="Client 2">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-14.png" alt="Client 3">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-12-1.png" alt="Client 4">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-11-1.png" alt="Client 5">
+      <!-- duplicated for seamless loop -->
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/Untitled-1-10-09.jpg" alt="Client 1">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-15-1.png" alt="Client 2">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-14.png" alt="Client 3">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-12-1.png" alt="Client 4">
+      <img class="client-logo" src="https://www.gamuur.net/wp/wp-content/uploads/2025/10/web-11-1.png" alt="Client 5">
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Get In Touch With Us</h2>
+        <p>We're here to help with all your needs. Reach out and our team will respond promptly.</p>
+        <div class="contact-detail">
+          <i class="fas fa-phone"></i>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:+252634467246">+252 63 4467246</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:gamuurcompany@gmail.com">gamuurcompany@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Address</strong>
+            <span>GAMUUR FURNITURE MALL, ISKOYSKA HERO AWR, HARGEISA, SOMALILAND</span>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            src="https://maps.google.com/maps?q=gamuur+furniture&t=m&z=10&output=embed&iwloc=near"
+            title="Gamuur Location" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:36px;">
+          <h3 style="color:#fff; font-family:var(--font-display); font-size:24px; margin-bottom:24px;">Send a Message</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+            <div>
+              <label style="color:rgba(255,255,255,.7); font-size:13px; display:block; margin-bottom:6px;">First Name</label>
+              <input type="text" placeholder="John" style="width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:4px;font-family:var(--font-body);font-size:14px;">
+            </div>
+            <div>
+              <label style="color:rgba(255,255,255,.7); font-size:13px; display:block; margin-bottom:6px;">Last Name</label>
+              <input type="text" placeholder="Doe" style="width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:4px;font-family:var(--font-body);font-size:14px;">
+            </div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <label style="color:rgba(255,255,255,.7); font-size:13px; display:block; margin-bottom:6px;">Email</label>
+            <input type="email" placeholder="you@email.com" style="width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:4px;font-family:var(--font-body);font-size:14px;">
+          </div>
+          <div style="margin-bottom:16px;">
+            <label style="color:rgba(255,255,255,.7); font-size:13px; display:block; margin-bottom:6px;">Phone</label>
+            <input type="tel" placeholder="+252 ..." style="width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:4px;font-family:var(--font-body);font-size:14px;">
+          </div>
+          <div style="margin-bottom:24px;">
+            <label style="color:rgba(255,255,255,.7); font-size:13px; display:block; margin-bottom:6px;">Message</label>
+            <textarea rows="4" placeholder="How can we help you?" style="width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:4px;font-family:var(--font-body);font-size:14px;resize:vertical;"></textarea>
+          </div>
+          <button onclick="alert('Message sent! We will contact you soon.')" style="width:100%;background:var(--accent);color:#fff;padding:14px;border:none;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font-body);transition:background .2s;" onmouseover="this.style.background='#c8880f'" onmouseout="this.style.background='var(--accent)'">Send Message <i class="fas fa-paper-plane" style="margin-left:8px"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span>Copyright © <a href="#">Gamuur Company</a> | All rights Reserved.</span>
+    <span>Developed by <a href="#" style="color:var(--accent2);">Assad creativity</a></span>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</div>
+
+<script>
+  // ── HERO SLIDER ──
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let autoSlide = setInterval(() => goSlide((currentSlide + 1) % slides.length), 5000);
+
+  function goSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => goSlide((currentSlide + 1) % slides.length), 5000);
+  }
+  document.getElementById('heroNext').onclick = () => goSlide(currentSlide + 1);
+  document.getElementById('heroPrev').onclick = () => goSlide(currentSlide - 1);
+
+  // ── PRODUCTS CAROUSEL ──
+  let prodIdx = 0;
+  const prodTrack = document.getElementById('prodTrack');
+  function updateProd() {
+    const cardWidth = prodTrack.children[0].offsetWidth + 24;
+    prodTrack.style.transform = `translateX(-${prodIdx * cardWidth}px)`;
+  }
+  document.getElementById('prodNext').onclick = () => {
+    const max = prodTrack.children.length - 3;
+    if (prodIdx < max) { prodIdx++; updateProd(); }
+  };
+  document.getElementById('prodPrev').onclick = () => {
+    if (prodIdx > 0) { prodIdx--; updateProd(); }
+  };
+
+  // ── GALLERY CAROUSEL ──
+  let gallIdx = 0;
+  const gallTrack = document.getElementById('galleryTrack');
+  function updateGall() {
+    const cardWidth = gallTrack.children[0].offsetWidth + 20;
+    gallTrack.style.transform = `translateX(-${gallIdx * cardWidth}px)`;
+  }
+  document.getElementById('gallNext').onclick = () => {
+    const max = gallTrack.children.length - 3;
+    if (gallIdx < max) { gallIdx++; updateGall(); }
+  };
+  document.getElementById('gallPrev').onclick = () => {
+    if (gallIdx > 0) { gallIdx--; updateGall(); }
+  };
+
+  // ── MOBILE NAV ──
+  document.getElementById('hamburgerBtn').onclick = () => document.getElementById('mobileNav').classList.add('open');
+  document.getElementById('mobileClose').onclick = () => document.getElementById('mobileNav').classList.remove('open');
+  function closeMobile() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  // ── SCROLL TOP ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
